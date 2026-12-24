@@ -28,6 +28,12 @@ COPY src/ /app/src/
 COPY checkpoints/ /app/checkpoints/
 
 ENV PYTHONPATH=/app/src
+# Default port matches Hugging Face Docker Spaces' expectation (7860).
+# Render (and most other PaaS hosts) instead inject their own $PORT at
+# runtime and require the app to bind to it -- the shell form below
+# expands $PORT if the host sets it, falling back to 7860 otherwise, so
+# the same image works unmodified on either platform.
+ENV PORT=7860
 EXPOSE 7860
 
-CMD ["uvicorn", "chess_agent.api.main:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn chess_agent.api.main:app --host 0.0.0.0 --port ${PORT}"]
