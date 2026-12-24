@@ -1,0 +1,11 @@
+# Pinned to match /home/rishabh/chess_agent's requirements.txt /
+# requirements-api.txt, EXCEPT torch: that repo pins a CUDA build
+# (torch==2.14.0+cu130) which only exists on PyTorch's own CPU/CUDA package
+# indexes, not on PyPI. This Space runs CPU-only (HF free tier has no GPU),
+# so torch is installed separately in the Dockerfile from PyTorch's CPU
+# wheel index instead of being listed here. See Dockerfile for the exact
+# command and resolved version.
+python-chess==1.999
+numpy==2.5.4
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
